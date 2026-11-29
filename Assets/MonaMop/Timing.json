@@ -1,0 +1,454 @@
+{
+  "action": "MopLeft",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "pivotX": 630,
+  "pivotY": 948,
+  "pixels_per_unit": 1024,
+  "pivot_origin": "top-left",
+  "total_ms": 1500,
+  "loop": true,
+  "durationMs": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+  ],
+  "native_master_size": [
+    1254,
+    1254
+  ],
+  "render_method": "Direct native-source sampling to final 1024 frame. 512 is geometry units only, never an image intermediate.",
+  "frames": [
+    {
+      "file": "mona_mop_left_01.png",
+      "sha256": "9c3b48ab95d80238f6a379e79a8a53bc9c51ba59b5cbe3e4fcb7f4f5f8199b22",
+      "bbox": [
+        153,
+        138,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          244.42891161188822,
+          310.8297534473512
+        ],
+        [
+          309.83759435876027,
+          227.03414364994563
+        ]
+      ],
+      "elbows": [
+        [
+          215.72337950933618,
+          268.098120823388
+        ],
+        [
+          392.63097456430324,
+          215.84235227678252
+        ]
+      ],
+      "torso_angle_deg": 0.8949999999999999,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_02.png",
+      "sha256": "5c61d9e4e3a65e51e015e746de4e4eb71efd74c7c694aedb6236d36b3c52b310",
+      "bbox": [
+        155,
+        137,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          245.3493876331737,
+          310.40291124091027
+        ],
+        [
+          310.35824752411713,
+          226.29673943598453
+        ]
+      ],
+      "elbows": [
+        [
+          215.6965999325384,
+          268.3230801863415
+        ],
+        [
+          392.9472200956018,
+          213.68477648065704
+        ]
+      ],
+      "torso_angle_deg": 0.487,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_03.png",
+      "sha256": "b462d1e045befe5da48c5ebfb9026d64b40852665d175b291c6172b319fcbb65",
+      "bbox": [
+        144,
+        139,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          241.408142885622,
+          311.9277642522324
+        ],
+        [
+          307.8276030269744,
+          228.93104555485678
+        ]
+      ],
+      "elbows": [
+        [
+          211.72003577238593,
+          269.8728442542937
+        ],
+        [
+          390.0293635556253,
+          214.00219543201322
+        ]
+      ],
+      "torso_angle_deg": -0.17599999999999993,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_04.png",
+      "sha256": "1185dc8b75f38487e5b4298ec10be121703d08b4aca4834909dc7900f7ef4b0d",
+      "bbox": [
+        124,
+        141,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          234.0189258389398,
+          314.7260093194077
+        ],
+        [
+          302.9054530724341,
+          233.76523878386348
+        ]
+      ],
+      "elbows": [
+        [
+          204.68188165334675,
+          272.42544385684494
+        ],
+        [
+          384.3073752497543,
+          214.9576056037552
+        ]
+      ],
+      "torso_angle_deg": -1.3489999999999998,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_05.png",
+      "sha256": "e186478f12cfff2defcb1e91c59b3ec7abf371d14784d98079fd0214ae2d9843",
+      "bbox": [
+        95,
+        145,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          222.93274372056567,
+          318.80428014985443
+        ],
+        [
+          295.16164263608204,
+          240.81077938567458
+        ]
+      ],
+      "elbows": [
+        [
+          196.0372066010265,
+          274.91088562343975
+        ],
+        [
+          375.38026643881653,
+          217.46613556326082
+        ]
+      ],
+      "torso_angle_deg": -2.675,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_06.png",
+      "sha256": "c7bfd528280c63d7f39bcfa3f69ba11972fcf0b0da0df587c6e7c88244a87b6d",
+      "bbox": [
+        73,
+        147,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          213.98067943060707,
+          321.95551085644354
+        ],
+        [
+          288.6090916072957,
+          246.25478367376527
+        ]
+      ],
+      "elbows": [
+        [
+          189.93329653812356,
+          276.43932279085203
+        ],
+        [
+          367.727708756875,
+          219.41741382613887
+        ]
+      ],
+      "torso_angle_deg": -3.644,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_07.png",
+      "sha256": "ac99231012ea1e6c08b9fbce27271f1f92da56575054733d17d8ab8ccadec6b3",
+      "bbox": [
+        65,
+        148,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          210.70075591055237,
+          323.081812960099
+        ],
+        [
+          286.15138954277495,
+          248.20056107088357
+        ]
+      ],
+      "elbows": [
+        [
+          187.82441315446087,
+          276.9659486387419
+        ],
+        [
+          364.88351849801825,
+          220.24967789744983
+        ]
+      ],
+      "torso_angle_deg": -3.95,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_08.png",
+      "sha256": "ac386bb639d179140dbdfa86f51e6bde6bc754aa083274e82a76ef02afd34bb9",
+      "bbox": [
+        73,
+        147,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          213.65163543580502,
+          322.11443276044145
+        ],
+        [
+          288.39715604118794,
+          246.52933403436788
+        ]
+      ],
+      "elbows": [
+        [
+          190.8903391722782,
+          275.9416768062647
+        ],
+        [
+          367.66041970727264,
+          220.12223209188403
+        ]
+      ],
+      "torso_angle_deg": -3.3379999999999996,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_09.png",
+      "sha256": "0527275236b870a96da9efc98f729df2e25097f63779e93f1d47edc6449ee767",
+      "bbox": [
+        91,
+        144,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          220.86700757340856,
+          319.6205993902407
+        ],
+        [
+          293.7320037003632,
+          242.22103647533214
+        ]
+      ],
+      "elbows": [
+        [
+          196.9458951272305,
+          274.03792308292736
+        ],
+        [
+          373.9484238384993,
+          218.86882158633236
+        ]
+      ],
+      "torso_angle_deg": -2.318,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_10.png",
+      "sha256": "fbc555e79bf9452d8f07e3be5a8203d1eb4faf88f25bec53ae0b41d3b8e17aea",
+      "bbox": [
+        115,
+        141,
+        862,
+        968
+      ],
+      "eyelids": "closed",
+      "grip_points": [
+        [
+          230.33015501747985,
+          316.19623996052525
+        ],
+        [
+          300.45446319429914,
+          236.30518036858794
+        ]
+      ],
+      "elbows": [
+        [
+          204.2307508611527,
+          271.8248403580257
+        ],
+        [
+          381.81056762434787,
+          217.30033172496536
+        ]
+      ],
+      "torso_angle_deg": -1.0939999999999999,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_11.png",
+      "sha256": "8bde78b474ee86d667585fb369959f25c22fb6c60d37d768999802a27d78c3bd",
+      "bbox": [
+        137,
+        139,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          238.4761026829667,
+          313.126397271048
+        ],
+        [
+          305.97089735021973,
+          231.00178042064584
+        ]
+      ],
+      "elbows": [
+        [
+          210.52490416996778,
+          269.8975816304718
+        ],
+        [
+          388.19558883007784,
+          216.19974978150216
+        ]
+      ],
+      "torso_angle_deg": -0.02300000000000013,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    },
+    {
+      "file": "mona_mop_left_12.png",
+      "sha256": "f66c38bba0828ab92d0f7590e3c14856f0a76ab77a3c0c10e375bb9bf4feb426",
+      "bbox": [
+        149,
+        138,
+        862,
+        968
+      ],
+      "eyelids": "open",
+      "grip_points": [
+        [
+          243.11352627900385,
+          311.3358388642583
+        ],
+        [
+          308.99121799939246,
+          227.90844687821183
+        ]
+      ],
+      "elbows": [
+        [
+          214.36384187867145,
+          268.63389924927964
+        ],
+        [
+          391.6537757657385,
+          215.78815218189737
+        ]
+      ],
+      "torso_angle_deg": 0.6399999999999999,
+      "repair": "complete sleeve foreground, outer-edge cleanup, original cotton restoration; original movement unchanged",
+      "near_shoulder_repair": "remove duplicate cap ink; complete cloth foreground above upper arm with forearm depth retained; same original bone coordinates"
+    }
+  ],
+  "occlusion_repair": "袖下隐藏上臂补全；完整袖口和衣料在上臂前方；保留原12帧运动参数与坐标映射。",
+  "three_repairs": [
+    "完整袖口在上臂前",
+    "从原画恢复棉头缺角",
+    "清理外侧袖边窄残留"
+  ],
+  "near_repairs": [
+    "卷发下重复旧袖口清理",
+    "完整右侧袖口前景与上臂/前臂遮挡"
+  ],
+  "sleeve_animation": "独立右袖：袖根缝合于衣身，袖口沿上臂原始外缘全量跟随，衣料在袖根和袖口之间连续拉伸；原手臂动作不变",
+  "cuff_rear_occlusion": "仅袖口翻至背面的末端置于上臂之后，可见正面波浪花边保持原排序；沿同一衣料UV随动作变化。"
+}

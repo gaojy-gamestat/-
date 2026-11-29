@@ -80,3 +80,6 @@
 # （放在文件末尾，覆盖上面的 *.ttf / *.asset 规则）
 # =========================
 Assets/Fonts/** -filter -diff -merge -text
+
+# Mona editable layered animation source
+ArtSources/MonaMop/*.ora filter=lfs diff=lfs merge=lfs -text
