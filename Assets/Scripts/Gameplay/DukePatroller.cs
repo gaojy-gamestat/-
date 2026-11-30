@@ -181,8 +181,20 @@ namespace GameNet.Gameplay
         /// <summary>杜克脚底/对齐点的世界坐标。</summary>
         public Vector3 WorldPosition { get { return transform.position; } }
         private bool _suspended;
+        private float _reactionRemaining;
+        private string _resumeAnimation;
+        public bool CanReactToPrank => _patrolling && !_suspended && !IsReacting && _doorProgress < 0f;
+        public bool IsReacting => _reactionRemaining > 0f;
+        public void ReactToPrank(float normalizedAnger)
+        {
+            if (!_patrolling || _suspended) return;
+            if (!IsReacting) _resumeAnimation = _currentAnim;
+            _reactionRemaining = 3f;
+            _animator.speed = 1f;
+            PlayAnim(normalizedAnger < .4f ? "Angry1" : normalizedAnger < .8f ? "Angry2" : "Angry3");
+        }
         public bool IsReady => _ready;
-        public bool IsActing => _phase == Phase.Acting && !_suspended;
+        public bool IsActing => _phase == Phase.Acting && !_suspended && !IsReacting;
         public DukeAction CurrentActivity => CurrentStop() != null ? CurrentStop().action : DukeAction.WatchTV;
         public Vector2 WorldToArtworkNorm(Vector3 world) => ToNorm(world);
         public Vector2 EncounterImageNorm => _phase == Phase.Acting && CurrentStop() != null
@@ -234,6 +246,12 @@ namespace GameNet.Gameplay
             }
 
             if (_suspended) return;
+            if (IsReacting)
+            {
+                _reactionRemaining -= Time.deltaTime;
+                if (!IsReacting) PlayAnim(_resumeAnimation);
+                return;
+            }
 
             if (enableDebugLog && Input.GetKeyDown(KeyCode.F9))
             {
@@ -269,6 +287,7 @@ namespace GameNet.Gameplay
         /// <summary>停止巡逻（比如玩家通关了）：走到哪停哪，改播 stopAction 并一直循环。</summary>
         public void StopPatrol()
         {
+            _reactionRemaining = 0f;
             _doorProgress = -1f;
             _patrolling = false;
             PlayAnim(ActionState(stopAction));
@@ -869,7 +888,7 @@ namespace GameNet.Gameplay
             }
 
             PatrolStop displayStop = CurrentStop();
-            bool acting = _phase == Phase.Acting && displayStop != null;
+            bool acting = _phase == Phase.Acting && displayStop != null && !IsReacting;
             bool fixedPlacement = _patrolling && acting &&
                 displayStop.artworkFrame.width > 0 && displayStop.artworkFrame.height > 0;
             if (_furnitureForeground != null)
@@ -930,7 +949,7 @@ namespace GameNet.Gameplay
         /// <summary>当前对齐点：站点的 Anchor In Frame，没填 (-1,-1) 就按动作取默认值。</summary>
         private Vector2 CurrentAnchor()
         {
-            if (_patrolling && _phase == Phase.Acting)
+            if (_patrolling && _phase == Phase.Acting && !IsReacting)
             {
                 PatrolStop stop = CurrentStop();
                 if (stop != null && stop.anchorInFrame.x >= 0f && stop.anchorInFrame.y >= 0f)

@@ -150,9 +150,8 @@ namespace GameNet.Gameplay
         private static AngerStage CalculateStage(float anger, float max)
         {
             float normalized = max <= 0f ? 0f : Mathf.Clamp01(Sanitize(anger) / SanitizeMax(max));
-            if (normalized <= 0.30f) return AngerStage.Calm;
-            if (normalized <= 0.60f) return AngerStage.Annoyed;
-            if (normalized <= 0.90f) return AngerStage.Angry;
+            if (normalized < .4f) return AngerStage.Annoyed;
+            if (normalized < .8f) return AngerStage.Angry;
             return AngerStage.Furious;
         }
 

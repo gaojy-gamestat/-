@@ -16,8 +16,8 @@ namespace GameNet.Gameplay
         public CountdownSystem countdown;
         public TMP_FontAsset font;
         [Header("平复（怒气点数 / 秒）")]
-        [Min(0)] public float eatCalmPerSecond = 0.5f;
-        [Min(0)] public float sleepCalmPerSecond = 1f;
+        [Min(0)] public float eatCalmPerSecond = 0f;
+        [Min(0)] public float sleepCalmPerSecond = 0f;
         [Header("接触判定（图像坐标，横纵半径）")]
         public Vector2 contactRadius = new Vector2(.024f, .022f);
         public bool HasFailed { get; private set; }

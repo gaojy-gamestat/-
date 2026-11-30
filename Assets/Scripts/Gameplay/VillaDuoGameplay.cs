@@ -104,6 +104,40 @@ namespace GameNet.Gameplay
         // ------------------------------------------------------------------
         /// <summary>本关唯一道具：垃圾袋（Assets/Resources/道具栏/道具_垃圾袋.png）。</summary>
         private const string GarbageBag = "道具栏/道具_垃圾袋";
+        private const string Banana = "道具栏/道具_香蕉皮";
+        private const string Glue = "胶水";
+        private sealed class Prank { public Vector2 point; public string item; public string id; public Image image; }
+        private readonly List<Prank> _pranks = new List<Prank>();
+        private readonly Dictionary<string, int> _itemCounts = new Dictionary<string, int>();
+        private readonly HashSet<string> _scoredPranks = new HashSet<string>();
+        public int Score { get; private set; }
+        public bool TriggerPrank(string id, string item)
+        {
+            int points = item == GarbageBag ? 15 : item == Banana || item == Glue ? 20 : 0;
+            if (points == 0 || string.IsNullOrEmpty(id)) return false;
+            _itemCounts.TryGetValue(item, out int count);
+            if (count >= (item == GarbageBag ? 4 : 1) || !_scoredPranks.Add(id)) return false;
+            _itemCounts[item] = count + 1;
+            Score = Mathf.Min(100, Score + points);
+            var anger = FindObjectOfType<HomeownerAngerSystem>();
+            if (anger != null) { anger.SetMaxAnger(100); anger.SetAnger(Score); }
+            var duke = FindObjectOfType<DukePatroller>();
+            if (duke != null) duke.ReactToPrank(Score / 100f);
+            if (Score == 100 && !_cleared) { _cleared = true; ShowClearBanner(); }
+            return true;
+        }
+        private void CheckPranks()
+        {
+            var duke = FindObjectOfType<DukePatroller>();
+            if (duke == null || !duke.IsReady || !duke.CanReactToPrank || _cleared) return;
+            foreach (var prank in _pranks)
+            {
+                if (_scoredPranks.Contains(prank.id) || Vector2.Distance(duke.ImageNorm, prank.point) > .045f) continue;
+                if (duke.room != null && duke.room.InSameFloorArea(duke.ImageNorm, prank.point) &&
+                    !duke.room.IsBlockedPath(duke.room.ImageNormToGround(duke.ImageNorm), duke.room.ImageNormToGround(prank.point), .001f))
+                { TriggerPrank(prank.id, prank.item); if (prank.image != null) prank.image.color = new Color(.45f,.45f,.45f); break; }
+            }
+        }
         /// <summary>通关要求：这 4 个房间各放 1 个垃圾袋。</summary>
         private static readonly string[] TargetRooms = { "走廊", "卧室", "客厅", "厨房" };
         /// <summary>每人初始垃圾袋数（两人共 4 个，正好对应 4 个房间）。</summary>
@@ -156,6 +190,7 @@ namespace GameNet.Gameplay
                     bag.items.Add(GarbageBag);
                 }
 
+                bag.items.Add(isOscar ? Banana : Glue);
                 BuildBagPanel(bag, isOscar);
                 RefreshBag(bag);
                 _bags.Add(bag);
@@ -233,8 +268,8 @@ namespace GameNet.Gameplay
             hint.rectTransform.sizeDelta = new Vector2(h * ratio * 1.6f, step);
             hint.rectTransform.anchoredPosition = new Vector2(0f, -step * 0.6f);
             hint.text = isOscar
-                ? "Oscar：点击垃圾袋选中\nWASD 移动 / E 布置"
-                : "Felix：点击垃圾袋选中\n方向键移动 / 右Shift 布置";
+                ? "Oscar：点击道具选中\nWASD 移动 / E 布置"
+                : "Felix：点击道具选中\n方向键移动 / 右Shift 布置";
             bag.hintText = hint;
             bag.panel = rt;
         }
@@ -267,6 +302,7 @@ namespace GameNet.Gameplay
                 if (i < bag.items.Count && child == null)
                 {
                     Sprite s = Resources.Load<Sprite>(bag.items[i]);
+                    if (bag.items[i] == Glue) AddGlueLabel(cell.transform);
                     if (s != null)
                     {
                         GameObject iconGo = new GameObject(bag.items[i], typeof(Image));
@@ -293,6 +329,7 @@ namespace GameNet.Gameplay
 
         private void Update()
         {
+            CheckPranks();
             // READY/GO 开场字幕或结算面板冻结期间（timeScale=0）不响应任何操作
             if (Time.timeScale <= 0f) return;
 
@@ -306,7 +343,7 @@ namespace GameNet.Gameplay
                     {
                         if (_bags[i].hintText != null)
                         {
-                            _bags[i].hintText.text = "垃圾袋放完了但没凑齐 4 个房间\n按 R 重来";
+                            _bags[i].hintText.text = "道具已布置，等待杜克发现\n得分目标 100";
                         }
                     }
                 }
@@ -376,9 +413,15 @@ namespace GameNet.Gameplay
 
             string res = bag.items[bag.selectedIndex];
             int index = bag.selectedIndex;
+            if (res == GarbageBag && (string.IsNullOrEmpty(RoomAt(w)) || _roomsWithBag.Contains(RoomAt(w))))
+            {
+                bag.hintText.text = "每个目标房间只能放一个垃圾袋，请换个房间。";
+                yield break;
+            }
 
             // 布置动画结束时角色位置就是道具落点（布置期间移动已锁定）
             Image prop = SpawnProp(w, res);
+            if (prop == null) yield break;
             if (prop != null)
             {
                 Debug.Log($"[双人布置玩法] {w.gameObject.name} 布置了 {res}（别墅图位置 {w.ImageNorm}）");
@@ -395,7 +438,11 @@ namespace GameNet.Gameplay
                 if (b.walker != null) b.walker.BringMirrorToFront();
             }
 
-            RegisterPlacement(w);
+            if (res != GarbageBag || !_roomsWithBag.Contains(RoomAt(w)))
+            {
+                _pranks.Add(new Prank { point = w.ImageNorm, item = res, id = res == GarbageBag ? "bag:" + RoomAt(w) : res, image = prop });
+                if (res == GarbageBag) RegisterPlacement(w);
+            }
         }
 
         private bool AllBagsUsed()
@@ -423,7 +470,7 @@ namespace GameNet.Gameplay
                 return;
             }
 
-            if (_roomsWithBag.Count >= TargetRooms.Length && !_cleared)
+            if (Score >= 100 && !_cleared)
             {
                 _cleared = true;
                 ShowClearBanner();
@@ -471,7 +518,7 @@ namespace GameNet.Gameplay
             t.fontSize = 46;
             t.color = new Color(1f, 0.9f, 0.3f);
             t.alignment = TextAnchor.MiddleCenter;
-            t.text = "本关完成！\n杜克家的垃圾已全部还回去";
+            t.text = "本关完成！\n整蛊得分 100 / 100";
             RectTransform rt = t.rectTransform;
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -483,10 +530,18 @@ namespace GameNet.Gameplay
         /// 在别墅图上、角色当前所处位置生成道具图标。
         /// 落点换算和角色镜像同一套：ImageNorm → 世界坐标 → 屏幕 → 别墅图局部坐标。
         /// </summary>
+        private static void AddGlueLabel(Transform parent)
+        {
+            var go = new GameObject("胶水", typeof(Text)); go.transform.SetParent(parent, false);
+            var text = go.GetComponent<Text>(); text.text = "胶水"; text.color = Color.black;
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.alignment = TextAnchor.MiddleCenter;
+            text.resizeTextForBestFit = true; text.raycastTarget = false;
+            var rt = text.rectTransform; rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+        }
         private Image SpawnProp(VillaCharacterWalker w, string propResource)
         {
             Sprite sprite = Resources.Load<Sprite>(propResource);
-            if (sprite == null)
+            if (sprite == null && propResource != Glue)
             {
                 Debug.LogWarning($"[双人布置玩法] 道具图加载失败：{propResource}");
                 return null;
@@ -532,9 +587,10 @@ namespace GameNet.Gameplay
             rt.SetAsFirstSibling();            // 没有排序器时也压在角色镜像之下
             rt.localPosition = local + Vector2.up * villaRt.rect.height * 0.015f;
             float h = villaRt.rect.height * propHeightRatioOfVilla;
-            rt.sizeDelta = new Vector2(h * sprite.rect.width / sprite.rect.height, h);
+            rt.sizeDelta = new Vector2(h * (sprite != null ? sprite.rect.width / sprite.rect.height : .6f), h);
             Image img = go.GetComponent<Image>();
             img.sprite = sprite;
+            if (propResource == Glue) AddGlueLabel(go.transform);
             img.preserveAspect = true;
             img.raycastTarget = false;
             return img;
