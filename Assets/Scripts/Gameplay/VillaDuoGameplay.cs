@@ -135,9 +135,82 @@ namespace GameNet.Gameplay
                 if (_scoredPranks.Contains(prank.id) || Vector2.Distance(duke.ImageNorm, prank.point) > .045f) continue;
                 if (duke.room != null && duke.room.InSameFloorArea(duke.ImageNorm, prank.point) &&
                     !duke.room.IsBlockedPath(duke.room.ImageNormToGround(duke.ImageNorm), duke.room.ImageNormToGround(prank.point), .001f))
-                { TriggerPrank(prank.id, prank.item); if (prank.image != null) prank.image.color = new Color(.45f,.45f,.45f); break; }
+                { _dukeSeenPranks.Add(prank.id); TriggerPrank(prank.id, prank.item); if (prank.image != null) prank.image.color = new Color(.45f,.45f,.45f); break; }
             }
         }
+        /// <summary>
+        /// 杜克自主发现整蛊道具：与某件道具共处一个房间（VillaRoomArea 优先）时，
+        /// 打断当前巡逻/行走，播放对应阶段的生气动画，播完自动继续原巡逻路线。
+        /// 每件道具只反应一次，不会反复打断。
+        /// </summary>
+        private void CheckDukeFindsPranks()
+        {
+            if (Time.unscaledTime < _nextDukeRoomCheck) return;
+            _nextDukeRoomCheck = Time.unscaledTime + 0.5f;
+            var duke = FindObjectOfType<DukePatroller>();
+            if (duke == null || !duke.IsReady || !duke.CanReactToPrank) return;
+            foreach (var prank in _pranks)
+            {
+                if (_dukeSeenPranks.Contains(prank.id)) continue;
+                if (duke.room == null || !duke.room.IsReady) continue;
+                Vector3 prankWorld = duke.room.ImageNormToGround(prank.point);
+                if (duke.room.InSameRoom(duke.transform.position, prankWorld))
+                {
+                    _dukeSeenPranks.Add(prank.id);
+                    Debug.Log($"[双人布置玩法] 杜克与 {prank.item} 共处一室，生气并打断巡逻。");
+                    duke.ReactToPrank(Score / 100f);
+                    break;
+                }
+            }
+        }
+
+        /// <summary>愤怒值 100% 后：任一玩家回到出生点地板（庭院门口）即提前通关。</summary>
+        private void CheckExit()
+        {
+            if (_exitFloor == null)
+            {
+                Debug.LogWarning("[双人布置玩法] 没记录到出生点地板，无法判定撤离门口。");
+                _finished = true;   // 防止每帧刷警告
+                return;
+            }
+
+            for (int i = 0; i < _bags.Count; i++)
+            {
+                VillaCharacterWalker w = _bags[i].walker;
+                if (w == null) continue;
+                if (_exitFloor.ContainsImageNorm(w.ImageNorm))
+                {
+                    TriggerVictory();
+                    return;
+                }
+            }
+        }
+
+        private void TriggerVictory()
+        {
+            if (_finished) return;
+            _finished = true;
+            Debug.Log("[双人布置玩法] 愤怒值 100% 且已从门口撤离，提前通关！");
+            var countdown = FindObjectOfType<CountdownSystem>();
+            if (countdown != null) countdown.PauseTimer();
+            GameNet.UI.TimeUpPanelRuntime.ShowVictory();
+        }
+
+        /// <summary>角色当前所在的地板区域（不归类房间名）。</summary>
+        private VillaFloorArea FloorAreaAt(VillaCharacterWalker w)
+        {
+            VillaRoomBuilder room = w.Room;
+            if (room == null || !room.IsReady) return null;
+            IList<VillaFloorArea> floors = room.Floors;
+            for (int i = 0; i < floors.Count; i++)
+            {
+                VillaFloorArea f = floors[i];
+                if (f == null || !f.enabled || !f.gameObject.activeInHierarchy) continue;
+                if (f.ContainsImageNorm(w.ImageNorm)) return f;
+            }
+            return null;
+        }
+
         /// <summary>通关要求：这 4 个房间各放 1 个垃圾袋。</summary>
         private static readonly string[] TargetRooms = { "走廊", "卧室", "客厅", "厨房" };
         /// <summary>每人初始垃圾袋数（两人共 4 个，正好对应 4 个房间）。</summary>
@@ -163,6 +236,10 @@ namespace GameNet.Gameplay
         private readonly HashSet<string> _roomsWithBag = new HashSet<string>();
         private bool _cleared;
         private bool _hintedRestart;
+        private bool _finished;                                     // 已触发最终结算（提前通关）
+        private VillaFloorArea _exitFloor;                          // 出生点所在地板 = 愤怒值 100% 后的撤离门口
+        private readonly HashSet<string> _dukeSeenPranks = new HashSet<string>();  // 杜克已经为哪些道具生过气
+        private float _nextDukeRoomCheck;
 
         private void Start()
         {
@@ -184,13 +261,15 @@ namespace GameNet.Gameplay
                 PlayerBag bag = new PlayerBag { walker = w };
                 bool isOscar = w.controlScheme == VillaCharacterWalker.ControlScheme.Oscar;
 
-                // 初始道具：两个玩家各 2 个垃圾袋（共 4 个，正好对应 4 个目标房间）
+                // 初始道具：两个玩家各 2 个垃圾袋（共 4 个，正好对应 4 个目标房间）。
+                // 香蕉皮 / 胶水（各 20% 怒气）后续做成屋内可拾取道具再发，初始不放。
                 for (int i = 0; i < bagsPerPlayer; i++)
                 {
                     bag.items.Add(GarbageBag);
                 }
 
-                bag.items.Add(isOscar ? Banana : Glue);
+                // 记录出生点所在地板 = 愤怒值 100% 后的撤离门口
+                if (_exitFloor == null) _exitFloor = FloorAreaAt(w);
                 BuildBagPanel(bag, isOscar);
                 RefreshBag(bag);
                 _bags.Add(bag);
@@ -332,6 +411,9 @@ namespace GameNet.Gameplay
             CheckPranks();
             // READY/GO 开场字幕或结算面板冻结期间（timeScale=0）不响应任何操作
             if (Time.timeScale <= 0f) return;
+
+            CheckDukeFindsPranks();
+            if (_cleared && !_finished) CheckExit();
 
             // 垃圾袋放完但没凑齐 4 个房间 → 背包面板上提示按 R 重来
             if (!_cleared && _bags.Count > 0 && AllBagsUsed())
@@ -518,7 +600,7 @@ namespace GameNet.Gameplay
             t.fontSize = 46;
             t.color = new Color(1f, 0.9f, 0.3f);
             t.alignment = TextAnchor.MiddleCenter;
-            t.text = "本关完成！\n整蛊得分 100 / 100";
+            t.text = "整蛊完成！愤怒值 100%！\n快回到出生点的门口（庭院）撤离！\n注意：撤离期间被房主发现仍然会失败";
             RectTransform rt = t.rectTransform;
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);

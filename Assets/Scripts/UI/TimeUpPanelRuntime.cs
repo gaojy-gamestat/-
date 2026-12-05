@@ -27,18 +27,34 @@ namespace GameNet.UI
 
         public static void ShowCaught(TMP_FontAsset font)
         {
-            var runtime = Object.FindObjectOfType<TimeUpPanelRuntime>();
-            if (runtime == null)
-            {
-                runtime = new GameObject("[CaughtPanelRuntime]").AddComponent<TimeUpPanelRuntime>();
-                var source = Object.FindObjectOfType<CountdownSystem>();
-                if (source != null) runtime.Bind(source);
-            }
+            var runtime = Install();
             if (runtime.m_Shown) return;
             runtime.m_Title = "被 Duke 抓住了！";
             runtime.m_Hint = "这次和房主撞了个正着。观察他的路线，再试一次吧。";
             runtime.m_Font = font;
             runtime.HandleTimeUp();
+        }
+
+        /// <summary>整蛊值 100% 且玩家从门口（出生点地板）撤离 → 提前通关结算。</summary>
+        public static void ShowVictory()
+        {
+            var runtime = Install();
+            if (runtime.m_Shown) return;
+            runtime.m_Title = "整蛊成功！";
+            runtime.m_Hint = "赶在房主发现之前完成整蛊，并从门口安全撤离。";
+            var gameplay = Object.FindObjectOfType<Level01DukeGameplay>();
+            if (gameplay != null) runtime.m_Font = gameplay.font;
+            runtime.HandleTimeUp();
+        }
+
+        private static TimeUpPanelRuntime Install()
+        {
+            var runtime = Object.FindObjectOfType<TimeUpPanelRuntime>();
+            if (runtime != null) return runtime;
+            runtime = new GameObject("[TimeUpPanelRuntime]").AddComponent<TimeUpPanelRuntime>();
+            var source = Object.FindObjectOfType<CountdownSystem>();
+            if (source != null) runtime.Bind(source);
+            return runtime;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

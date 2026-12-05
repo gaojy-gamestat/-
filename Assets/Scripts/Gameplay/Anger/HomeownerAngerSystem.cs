@@ -11,6 +11,13 @@ namespace GameNet.Gameplay
     {
         [SerializeField, Min(0f)] private float defaultMaxAnger = 100f;
 
+        [Header("HUD 表情卡四档切换点（归一化 0~1）")]
+        [Tooltip("淡然 / 烦躁 / 愤怒 / 癫狂 四张 UI 分别对应 25% / 50% / 75% / 100% 档。" +
+                 "杜克角色生气动画的三阶段由 DukePatroller 按 50% / 100% 单独判定，与此互不影响。")]
+        [SerializeField, Range(0f, 1f)] private float calmToAnnoyed = .25f;
+        [SerializeField, Range(0f, 1f)] private float annoyedToAngry = .5f;
+        [SerializeField, Range(0f, 1f)] private float angryToFurious = .75f;
+
         private readonly NetworkVariable<float> m_NetworkAnger = new NetworkVariable<float>(
             0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
         private readonly NetworkVariable<float> m_NetworkMaxAnger = new NetworkVariable<float>(
@@ -31,6 +38,9 @@ namespace GameNet.Gameplay
 
         private void Awake()
         {
+            calmToAnnoyed = Mathf.Clamp01(calmToAnnoyed);
+            annoyedToAngry = Mathf.Clamp(annoyedToAngry, calmToAnnoyed, 1f);
+            angryToFurious = Mathf.Clamp(angryToFurious, annoyedToAngry, 1f);
             m_LocalMaxAnger = SanitizeMax(defaultMaxAnger);
             m_LocalAnger = 0f;
             m_CurrentStage = CalculateStage(0f, m_LocalMaxAnger);
@@ -147,11 +157,16 @@ namespace GameNet.Gameplay
             m_StageInitialized = true;
         }
 
-        private static AngerStage CalculateStage(float anger, float max)
+        /// <summary>
+        /// HUD 表情卡四档：0–24% 淡然、25–49% 烦躁、50–74% 愤怒、75–100% 癫狂。
+        /// 注意这不是杜克角色生气动画的三阶段（后者在 DukePatroller.ReactToPrank 里按 50% / 100% 判定）。
+        /// </summary>
+        private AngerStage CalculateStage(float anger, float max)
         {
             float normalized = max <= 0f ? 0f : Mathf.Clamp01(Sanitize(anger) / SanitizeMax(max));
-            if (normalized < .4f) return AngerStage.Annoyed;
-            if (normalized < .8f) return AngerStage.Angry;
+            if (normalized < calmToAnnoyed) return AngerStage.Calm;
+            if (normalized < annoyedToAngry) return AngerStage.Annoyed;
+            if (normalized < angryToFurious) return AngerStage.Angry;
             return AngerStage.Furious;
         }
 

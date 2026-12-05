@@ -5047,7 +5047,7 @@ GameObject:
   - component: {fileID: 2105731317}
   - component: {fileID: 2105731318}
   m_Layer: 0
-  m_Name: "\u53A8\u623F"
+  m_Name: "\u53A8\u623F\u95E8"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5418,7 +5418,7 @@ Animator:
   m_GameObject: {fileID: 3100000200}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7ba12339edbceab488089acc6893a19f, type: 2}
+  m_Controller: {fileID: 9100000, guid: b4e8c16a2f574d93a7c1d2e3f4567890, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -5450,32 +5450,33 @@ MonoBehaviour:
     floorArea: {fileID: 0}
     offset: {x: 0, y: 0}
     imageNorm: {x: 0.519, y: 0.79}
-    activityNorm: {x: 0.515641293, y: 0.7351851852}
+    activityNorm: {x: 0.5156413, y: 0.7351852}
     action: 0
     staySeconds: 15
-    anchorInFrame: {x: 0.6982421875, y: 0.26953125}
+    anchorInFrame: {x: 0.6982422, y: 0.26953125}
     animationStateOverride: WatchTVSide
+    walkStateOverride: 
     artworkFrame:
       serializedVersion: 2
-      x: 0.4734614303
-      y: 0.6571329571
-      width: 0.0600834202
-      height: 0.1067037037
+      x: 0.47346142
+      y: 0.657133
+      width: 0.06008342
+      height: 0.106703706
     foregroundOutline:
-    - {x: 0.5022419187, y: 0.7391666667}
-    - {x: 0.5260688217, y: 0.7389814815}
-    - {x: 0.5315432742, y: 0.7390740741}
-    - {x: 0.5340980188, y: 0.7396296296}
-    - {x: 0.5356621481, y: 0.7427777778}
-    - {x: 0.5359749739, y: 0.7496296296}
-    - {x: 0.535818561, y: 0.7766666667}
-    - {x: 0.5345151199, y: 0.7783333333}
-    - {x: 0.4983837331, y: 0.7785185185}
-    - {x: 0.4982794578, y: 0.7662962963}
-    - {x: 0.4967153285, y: 0.7652777778}
-    - {x: 0.4969760167, y: 0.7581481481}
-    - {x: 0.4988008342, y: 0.7513888889}
-    - {x: 0.4997914494, y: 0.742037037}
+    - {x: 0.5022419, y: 0.7391667}
+    - {x: 0.5260688, y: 0.7389815}
+    - {x: 0.53154325, y: 0.73907405}
+    - {x: 0.534098, y: 0.7396296}
+    - {x: 0.5356622, y: 0.74277776}
+    - {x: 0.535975, y: 0.7496296}
+    - {x: 0.5358186, y: 0.77666664}
+    - {x: 0.53451514, y: 0.7783333}
+    - {x: 0.49838373, y: 0.7785185}
+    - {x: 0.49827945, y: 0.76629627}
+    - {x: 0.49671534, y: 0.7652778}
+    - {x: 0.49697602, y: 0.75814813}
+    - {x: 0.49880084, y: 0.7513889}
+    - {x: 0.49979144, y: 0.74203706}
     travelSeconds: 5
     routePoints:
     - {x: 0.623, y: 0.512}
@@ -5491,6 +5492,15 @@ MonoBehaviour:
     action: 1
     staySeconds: 15
     anchorInFrame: {x: -1, y: -1}
+    animationStateOverride: 
+    walkStateOverride: 
+    artworkFrame:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    foregroundOutline: []
     travelSeconds: 5
     routePoints:
     - {x: 0.543, y: 0.78}
@@ -5506,6 +5516,15 @@ MonoBehaviour:
     action: 2
     staySeconds: 15
     anchorInFrame: {x: -1, y: -1}
+    animationStateOverride: 
+    walkStateOverride: 
+    artworkFrame:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    foregroundOutline: []
     travelSeconds: 5
     routePoints:
     - {x: 0.84, y: 0.815}
@@ -5523,6 +5542,11 @@ MonoBehaviour:
   walkLeftState: WalkLeft
   walkRightState: WalkRight
   stopAction: 2
+  tvScale: 0.85
+  walkScale: 1.25
+  eatScale: 1.15
+  sleepScale: 0.9
+  forceFrontIntoBedroom: 1
   heightRatioOfVilla: 0.14
   scaleByDepth: 1
   sortingOrder: 10

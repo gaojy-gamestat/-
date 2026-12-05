@@ -40,7 +40,8 @@ namespace GameNet.Gameplay
         {
             if (Time.timeScale <= 0f || duke == null || !duke.IsReady || HasFailed || !HasAuthority) return;
             if (countdown != null && !countdown.IsRunning) return;
-            if (tasks != null && tasks.AreAllTasksCompleted()) return;
+            // 注意：即使任务/整蛊全部完成（愤怒值 100%），同房间失败判定仍然生效——
+            // 玩家必须真正回到出生点门口撤离才算通关，期间被房主撞见照样失败。
             if (anger != null && duke.IsActing)
             {
                 float calm = duke.CurrentActivity == DukePatroller.DukeAction.Eat ? eatCalmPerSecond

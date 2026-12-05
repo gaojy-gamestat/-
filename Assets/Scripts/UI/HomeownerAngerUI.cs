@@ -15,6 +15,7 @@ namespace GameNet.UI
         [SerializeField] private Image stageImage;
         [SerializeField] private TMP_Text stageText;
         private RectTransform unreachedCover;
+        private RectTransform pointer;
         [SerializeField] private Sprite calmSprite;
         [SerializeField] private Sprite annoyedSprite;
         [SerializeField] private Sprite angrySprite;
@@ -81,7 +82,7 @@ namespace GameNet.UI
                     labelGo.GetComponent<Image>().raycastTarget = false;
                     var textGo = new GameObject("阈值说明", typeof(TextMeshProUGUI)); textGo.transform.SetParent(labelRect,false);
                     var label = textGo.GetComponent<TextMeshProUGUI>();
-                    label.text = "第一段 <40%      第二段 40–79%      第三段 ≥80%";
+                    label.text = "表情 25% · 50% · 75% · 100%    ｜    角色动画 <50% / 50–99% / 100%";
                     if (valueText != null) label.font = valueText.font;
                     label.enableAutoSizing = true; label.fontSizeMax = 32; label.fontSizeMin = 12;
                     label.alignment = TextAlignmentOptions.Center; label.raycastTarget = false;
@@ -91,6 +92,19 @@ namespace GameNet.UI
                 unreachedCover.anchorMin = new Vector2(normalized, 0f);
                 unreachedCover.anchorMax = Vector2.one;
                 unreachedCover.offsetMin = unreachedCover.offsetMax = Vector2.zero;
+
+                // 进度指针：开局停在 0 位，随怒气沿进度条往右移动
+                if (pointer == null && fillImage.transform.parent != null)
+                {
+                    Transform t = fillImage.transform.parent.Find("AngerPointer");
+                    if (t != null) pointer = (RectTransform)t;
+                }
+                if (pointer != null)
+                {
+                    RectTransform fillRt = fillImage.rectTransform;
+                    float left = fillRt.anchoredPosition.x - fillRt.rect.width * (1f - fillRt.pivot.x);
+                    pointer.anchoredPosition = new Vector2(left + normalized * fillRt.rect.width, pointer.anchoredPosition.y);
+                }
             }
             if (valueText != null) valueText.text = $"{Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}";
             ApplyStage(source != null ? source.GetCurrentStage() : AngerStage.Calm);
@@ -119,10 +133,11 @@ namespace GameNet.UI
             {
                 stageText.text = stage switch
                 {
-                    AngerStage.Annoyed => "第一段 (0–39%)",
-                    AngerStage.Angry => "第二段 (40–79%)",
-                    AngerStage.Furious => "第三段 (80–100%)",
-                    _ => "烦躁 (0-30%)"
+                    AngerStage.Calm => "淡然 (0–24%)",
+                    AngerStage.Annoyed => "烦躁 (25–49%)",
+                    AngerStage.Angry => "愤怒 (50–74%)",
+                    AngerStage.Furious => "癫狂 (75–100%)",
+                    _ => "淡然 (0–24%)"
                 };
             }
         }

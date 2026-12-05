@@ -68,6 +68,8 @@ namespace GameNet.Gameplay
             public Vector2 anchorInFrame = new Vector2(-1f, -1f);
             [Tooltip("站点专用 Animator 状态。留空沿用动作默认状态。")]
             public string animationStateOverride;
+            [Tooltip("走向这一站时强制使用的行走动画状态名（留空 = 按方向自动判断，例如进卧室填 WalkFront）。")]
+            public string walkStateOverride;
             [Tooltip("相对别墅底图的固定摆位，左上为原点。宽度或高度为 0 时按常规角色缩放显示。")]
             public Rect artworkFrame;
             [Tooltip("前景遮挡轮廓，按边缘顺序填写归一化底图坐标，左上为原点。")]
@@ -130,6 +132,14 @@ namespace GameNet.Gameplay
         [Tooltip("调用 StopPatrol()（玩家通关）后杜克播放的动作。")]
         public DukeAction stopAction = DukeAction.Sleep;
 
+        [Header("序列帧尺寸校正（分批次素材大小不一，1 = 不缩放）")]
+        [Tooltip("看电视（正面/侧面）这批素材里人物偏大，缩小显示。")] [Range(0.5f, 2f)] public float tvScale = 0.85f;
+        [Tooltip("走路这批素材里人物偏小，放大显示。")] [Range(0.5f, 2f)] public float walkScale = 1.25f;
+        [Tooltip("吃东西这批素材略小，放大显示。")] [Range(0.5f, 2f)] public float eatScale = 1.15f;
+        [Tooltip("睡觉这批素材略大，缩小显示。")] [Range(0.5f, 2f)] public float sleepScale = 0.9f;
+        [Tooltip("走向卧室（Sleep 站）时强制正面朝向观众，避免背对玩家倒着走。")]
+        public bool forceFrontIntoBedroom = true;
+
         [Header("显示")]
         [Tooltip("杜克显示高度 = 别墅图高度的百分之多少（也可以改 Transform 缩放叠加微调）。")]
         [Range(0.02f, 1f)] public float heightRatioOfVilla = 0.125f;
@@ -191,7 +201,8 @@ namespace GameNet.Gameplay
             if (!IsReacting) _resumeAnimation = _currentAnim;
             _reactionRemaining = 3f;
             _animator.speed = 1f;
-            PlayAnim(normalizedAnger < .4f ? "Angry1" : normalizedAnger < .8f ? "Angry2" : "Angry3");
+            // 阶段动画：50% 以下第一阶段，50%~99% 第二阶段，达到 100% 才播第三阶段
+            PlayAnim(normalizedAnger < .5f ? "Angry1" : normalizedAnger < 1f ? "Angry2" : "Angry3");
         }
         public bool IsReady => _ready;
         public bool IsActing => _phase == Phase.Acting && !_suspended && !IsReacting;
@@ -381,7 +392,7 @@ namespace GameNet.Gameplay
                     return;
                 }
                 transform.position = next;
-                if ((target - transform.position).sqrMagnitude > 0.000001f) PlayAnim(PickWalkAnim(point));
+                if ((target - transform.position).sqrMagnitude > 0.000001f) PlayAnim(WalkAnimFor(destination, point));
 
                 float arriveGap = 0.00001f * RefWidth();
                 if ((target - transform.position).sqrMagnitude <= arriveGap * arriveGap)
@@ -439,7 +450,7 @@ namespace GameNet.Gameplay
             _activePathIndex = 0;
             float pathLength = CalculateWalkPathLength();
             _walkSpeed = Mathf.Max(0.001f, Mathf.Min(pathLength / _walkDuration, SpeedWorld()));
-            PlayAnim(PickWalkAnim(_activePath[0]));
+            PlayAnim(WalkAnimFor(destination, _activePath[0]));
         }
 
         private float CalculateWalkPathLength()
@@ -611,6 +622,37 @@ namespace GameNet.Gameplay
             }
 
             return d.x > 0f ? walkRightState : walkLeftState;
+        }
+
+        /// <summary>
+        /// 走向目标站时使用的行走动画：
+        /// 站点填了 walkStateOverride 就用它；进卧室默认强制 WalkFront（不背对观众）；否则按方向自动。
+        /// </summary>
+        private string WalkAnimFor(PatrolStop destination, Vector2 targetNorm)
+        {
+            if (destination != null)
+            {
+                if (!string.IsNullOrEmpty(destination.walkStateOverride))
+                {
+                    return destination.walkStateOverride;
+                }
+                if (forceFrontIntoBedroom && destination.action == DukeAction.Sleep)
+                {
+                    return walkFrontState;
+                }
+            }
+            return PickWalkAnim(targetNorm);
+        }
+
+        /// <summary>按当前播放的状态取尺寸校正系数（各批次序列帧里人物占比不同）。</summary>
+        private float ActionScale()
+        {
+            if (string.IsNullOrEmpty(_currentAnim)) return 1f;
+            if (_currentAnim.StartsWith("Walk", StringComparison.Ordinal)) return walkScale;
+            if (_currentAnim == "WatchTV" || _currentAnim == "WatchTVSide") return tvScale;
+            if (_currentAnim == "Eat") return eatScale;
+            if (_currentAnim == "Sleep") return sleepScale;
+            return 1f; // Angry1/2/3 等其它状态不校正
         }
 
         /// <summary>只在动作真正变化时调 Play，避免每帧从 0 重播。</summary>
@@ -887,6 +929,7 @@ namespace GameNet.Gameplay
                 return;
             }
 
+            float displayScale = ActionScale();
             PatrolStop displayStop = CurrentStop();
             bool acting = _phase == Phase.Acting && displayStop != null && !IsReacting;
             bool fixedPlacement = _patrolling && acting &&
@@ -904,7 +947,7 @@ namespace GameNet.Gameplay
             {
                 Rect art = DukeFurnitureForeground.GetArtworkRect(_villaImage);
                 Rect spriteRect = displayStop.artworkFrame;
-                _mirrorRt.sizeDelta = new Vector2(art.width * spriteRect.width, art.height * spriteRect.height);
+                _mirrorRt.sizeDelta = new Vector2(art.width * spriteRect.width, art.height * spriteRect.height) * displayScale;
                 _mirrorRt.anchoredPosition = new Vector2(
                     art.xMin + art.width * spriteRect.center.x,
                     art.yMax - art.height * spriteRect.center.y) - _villaImage.rectTransform.rect.center;
@@ -916,7 +959,7 @@ namespace GameNet.Gameplay
             Sprite sp = _mirrorImage.sprite;
             float aspect = sp.rect.height > 0.01f ? sp.rect.width / sp.rect.height : 1f;
             float sizeScale = Mathf.Max(0.01f, Mathf.Abs(transform.localScale.y));
-            float frameH = Mathf.Max(1f, villaHeight * heightRatioOfVilla * DepthScale() * sizeScale);
+            float frameH = Mathf.Max(1f, villaHeight * heightRatioOfVilla * DepthScale() * sizeScale * displayScale);
             Vector2 size = new Vector2(frameH * aspect, frameH);
             _mirrorRt.sizeDelta = size;
 
