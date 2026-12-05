@@ -54,3 +54,10 @@ Controller现有WatchTV/Eat/Sleep/WalkFront/WalkBack不变，新增WalkRight/Wal
 移动位置、路线、地面碰撞、UI镜像和联机由程序对接。原第一关的旧方向脚本不会因新增状态而自动支持Duke，须显式使用本Controller状态名。
 动画只修改SpriteRenderer.m_Sprite，不包含Transform位置曲线或Root Motion；不增加导航或玩法脚本，不改变正式关卡。
 旧版通用Walk状态不恢复；后续统一调用明确的四方向名称。
+
+
+2026-12-05 新增带道具事件动画
+AlarmWake 为带闹钟的惊醒，共12帧，3.44秒；BananaSlip 为带香蕉皮的摔倒，共12帧，2.5秒。两段都按原停顿播放一次并停在末帧。
+使用现有 Duke.prefab 的 Animator 调用 animator.Play("AlarmWake",0,0f) 或 animator.Play("BananaSlip",0,0f)。动作结束后的状态由调用者决定。
+Frames 成品已含闹钟或香蕉皮，摆位时注意同一位置的场景道具，避免重复显示。1024 RGBA，PPU1024，Unity支点(0.5,0.12109375)，源图左上(512,900)。人物站姿、躺姿和道具均沿用原画布布局。
+惊醒为正面躺姿至坐姿，摔倒为向右滑倒至坐地。家具前后遮挡需按房间检查，角色和道具绘制在同一Sprite内。状态已加入原Duke.controller，片段位于Assets/Animation/Duke/clips，时序和源图SHA256记录在SourceMetadata/DukeEvents.json。

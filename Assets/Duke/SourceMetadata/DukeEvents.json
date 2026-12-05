@@ -1,0 +1,151 @@
+{
+  "unityVersion": "2022.3.62f3c1",
+  "actions": [
+    {
+      "state": "AlarmWake",
+      "durationMs": 3440,
+      "oneShot": true,
+      "pivotTopLeftPx": [
+        512,
+        900
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.12109375,
+      "frames": [
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_01.png",
+          "durationMs": 900,
+          "sha256": "0dcb041dcdc92c809e165c79dc4e6d25a1157debb981958ded4cf716ddab5f0e"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_02.png",
+          "durationMs": 260,
+          "sha256": "822aad7ffc2565d7a08d9f0cdd32a27aa8aaf4ef2d93587dc57becf430a495f5"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_03.png",
+          "durationMs": 180,
+          "sha256": "d9192b00dba3dc6aaa054bba1c2dfe179ac4370291733af7d6b01ed73f0525cd"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_04.png",
+          "durationMs": 120,
+          "sha256": "4448d944d4259d2fdc428f000e549a4cc5acbd5e6b0165a66939da108a4aabc0"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_05.png",
+          "durationMs": 110,
+          "sha256": "d7f4dc9e780e3d069d55678ccd9ed9cd23da73544fc827fa68d955c99e83a5d0"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_06.png",
+          "durationMs": 110,
+          "sha256": "bb388d13ead8e8a1f86778405acb2457472fbf3494856d74faf1aff4acdcdca9"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_07.png",
+          "durationMs": 140,
+          "sha256": "56007df7ea4307e3047d605e01dad39fa8e656b77f715e35d71953fa8bffae2a"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_08.png",
+          "durationMs": 140,
+          "sha256": "b8a711737f74ea65805f401931caf0efd97288c03f5ab9ec97b6acd0e8f66a0e"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_09.png",
+          "durationMs": 180,
+          "sha256": "1044ce72746ea599f7fc616711d7462b764d1bef50d19aee4cd7ad2b0b0a2693"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_10.png",
+          "durationMs": 220,
+          "sha256": "e579057a995eb1bd779599306d63ed120c0faa598d2aa24ecd909bb84a1ed93f"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_11.png",
+          "durationMs": 180,
+          "sha256": "420d4f95009541735b338923b284463b3ce52bc1fb31f0f4840ebe7c506e46d8"
+        },
+        {
+          "file": "Assets/Duke/Sprites/AlarmWake/alarmwake_12.png",
+          "durationMs": 900,
+          "sha256": "a096d9a5642dd9fb5a80eb6654d2e83916eb3f29be78574dc9cfff55fc19b537"
+        }
+      ]
+    },
+    {
+      "state": "BananaSlip",
+      "durationMs": 2500,
+      "oneShot": true,
+      "pivotTopLeftPx": [
+        512,
+        900
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.12109375,
+      "frames": [
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_01.png",
+          "durationMs": 220,
+          "sha256": "8eacdf586b07ec7a62954f98eb150000eeea57c463623f8b4e1dfabfb7dcacd4"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_02.png",
+          "durationMs": 120,
+          "sha256": "4e613a3987106f401c87942184708946f9c357f3a40d1c77958170c82753a578"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_03.png",
+          "durationMs": 100,
+          "sha256": "f196d7708fb740b591cc2164e94fabb5426d50ee94a4c47116c65fee9f0325ad"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_04.png",
+          "durationMs": 90,
+          "sha256": "8830548b5d352f9810b808fdddd73119232bacbdc0733234d26a9cab1f34cb81"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_05.png",
+          "durationMs": 90,
+          "sha256": "ea760d220e527510b01db29c3e8cb243ff859333d2ef543cdfafc42c4540d35a"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_06.png",
+          "durationMs": 100,
+          "sha256": "a036bcfe7d2d67bef3671c9ffa844d934ac4cd14940a86110034774ced98f018"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_07.png",
+          "durationMs": 100,
+          "sha256": "85600b408c3fdcc173ad0b227b3acc15a70ecefa28161b6205431ac7a3a4b157"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_08.png",
+          "durationMs": 100,
+          "sha256": "35d5990ac3790aa41902c4545052c93b2b58d08c8d0d91c4518f61ee3aed9417"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_09.png",
+          "durationMs": 100,
+          "sha256": "577e5157f4768f1fb54c73afb25ec474534c64a8ccb45900514d899ff7da3b05"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_10.png",
+          "durationMs": 160,
+          "sha256": "0d4d807084d56a46858c8f9aef7d7a4296eef0f7965d31b22af4ef5c83f3a1ec"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_11.png",
+          "durationMs": 220,
+          "sha256": "e4944c90d20a94b8cc4aa7c5a3f7a3036102fc59d9649b49d3364c7c58135083"
+        },
+        {
+          "file": "Assets/Duke/Sprites/BananaSlip/bananaslip_12.png",
+          "durationMs": 1100,
+          "sha256": "b545e934a5ec960b84469dd1f00f8b076c230f5c3e614240ab798c3f3b6ff1ff"
+        }
+      ]
+    }
+  ]
+}
