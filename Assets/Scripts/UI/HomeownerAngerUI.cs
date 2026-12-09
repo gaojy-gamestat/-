@@ -82,7 +82,7 @@ namespace GameNet.UI
                     labelGo.GetComponent<Image>().raycastTarget = false;
                     var textGo = new GameObject("阈值说明", typeof(TextMeshProUGUI)); textGo.transform.SetParent(labelRect,false);
                     var label = textGo.GetComponent<TextMeshProUGUI>();
-                    label.text = "表情 25% · 50% · 75% · 100%    ｜    角色动画 <50% / 50–99% / 100%";
+                    label.text = "表情 25% · 50% · 75% · 100%    ｜    角色动画 <40% / 40–79% / 80–100%";
                     if (valueText != null) label.font = valueText.font;
                     label.enableAutoSizing = true; label.fontSizeMax = 32; label.fontSizeMin = 12;
                     label.alignment = TextAlignmentOptions.Center; label.raycastTarget = false;

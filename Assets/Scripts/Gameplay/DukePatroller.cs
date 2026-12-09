@@ -201,8 +201,8 @@ namespace GameNet.Gameplay
             if (!IsReacting) _resumeAnimation = _currentAnim;
             _reactionRemaining = 3f;
             _animator.speed = 1f;
-            // 阶段动画：50% 以下第一阶段，50%~99% 第二阶段，达到 100% 才播第三阶段
-            PlayAnim(normalizedAnger < .5f ? "Angry1" : normalizedAnger < 1f ? "Angry2" : "Angry3");
+            // 阶段动画：40% 以下第一阶段，40%~79% 第二阶段，80%~100% 第三阶段
+            PlayAnim(normalizedAnger < .4f ? "Angry1" : normalizedAnger < .8f ? "Angry2" : "Angry3");
         }
         public bool IsReady => _ready;
         public bool IsActing => _phase == Phase.Acting && !_suspended && !IsReacting;

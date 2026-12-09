@@ -13,7 +13,7 @@ namespace GameNet.Gameplay
 
         [Header("HUD 表情卡四档切换点（归一化 0~1）")]
         [Tooltip("淡然 / 烦躁 / 愤怒 / 癫狂 四张 UI 分别对应 25% / 50% / 75% / 100% 档。" +
-                 "杜克角色生气动画的三阶段由 DukePatroller 按 50% / 100% 单独判定，与此互不影响。")]
+                 "杜克角色生气动画的三阶段由 DukePatroller 按 40% / 80% 单独判定，与此互不影响。")]
         [SerializeField, Range(0f, 1f)] private float calmToAnnoyed = .25f;
         [SerializeField, Range(0f, 1f)] private float annoyedToAngry = .5f;
         [SerializeField, Range(0f, 1f)] private float angryToFurious = .75f;
@@ -159,7 +159,7 @@ namespace GameNet.Gameplay
 
         /// <summary>
         /// HUD 表情卡四档：0–24% 淡然、25–49% 烦躁、50–74% 愤怒、75–100% 癫狂。
-        /// 注意这不是杜克角色生气动画的三阶段（后者在 DukePatroller.ReactToPrank 里按 50% / 100% 判定）。
+        /// 注意这不是杜克角色生气动画的三阶段（后者在 DukePatroller.ReactToPrank 里按 40% / 80% 判定）。
         /// </summary>
         private AngerStage CalculateStage(float anger, float max)
         {
